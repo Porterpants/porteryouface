@@ -1,0 +1,122 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0" version="29.4.0">
+  <diagram name="Page-1" id="repRJv1Vg-oagVCaKvi5">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ULCjiNstTwSF7P5vJ0zm-3" edge="1" parent="1" source="ULCjiNstTwSF7P5vJ0zm-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="lgEbh7ij8cuQr2ZWUKfV-3" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ULCjiNstTwSF7P5vJ0zm-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Sign in page" vertex="1">
+          <mxGeometry height="80" width="80" x="90" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-5" edge="1" parent="1" source="lgEbh7ij8cuQr2ZWUKfV-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="lgEbh7ij8cuQr2ZWUKfV-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-8" edge="1" parent="1" source="lgEbh7ij8cuQr2ZWUKfV-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="lgEbh7ij8cuQr2ZWUKfV-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-3" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="Do you have an account?" vertex="1">
+          <mxGeometry height="110" width="120" x="70" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-26" edge="1" parent="1" source="lgEbh7ij8cuQr2ZWUKfV-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="lgEbh7ij8cuQr2ZWUKfV-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Enter email and password" vertex="1">
+          <mxGeometry height="60" width="120" x="275" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-6" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div&gt;no&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="200" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-11" edge="1" parent="1" source="lgEbh7ij8cuQr2ZWUKfV-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="lgEbh7ij8cuQr2ZWUKfV-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Enter email/username and password" vertex="1">
+          <mxGeometry height="60" width="120" x="70" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-9" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="yes" vertex="1">
+          <mxGeometry height="30" width="60" x="120" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-36" edge="1" parent="1" source="lgEbh7ij8cuQr2ZWUKfV-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="lgEbh7ij8cuQr2ZWUKfV-35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Two-step authentication" vertex="1">
+          <mxGeometry height="60" width="120" x="275" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-15" edge="1" parent="1" source="lgEbh7ij8cuQr2ZWUKfV-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="lgEbh7ij8cuQr2ZWUKfV-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Verify email" vertex="1">
+          <mxGeometry height="60" width="120" x="680" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-29" edge="1" parent="1" source="lgEbh7ij8cuQr2ZWUKfV-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="lgEbh7ij8cuQr2ZWUKfV-27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Set username" vertex="1">
+          <mxGeometry height="60" width="120" x="680" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-18" edge="1" parent="1" source="lgEbh7ij8cuQr2ZWUKfV-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-24" edge="1" parent="1" source="lgEbh7ij8cuQr2ZWUKfV-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="lgEbh7ij8cuQr2ZWUKfV-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-16" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="&lt;div&gt;Is email already&lt;/div&gt;&lt;div&gt;&amp;nbsp;in use?&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="80" x="490" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-21" edge="1" parent="1" source="lgEbh7ij8cuQr2ZWUKfV-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="170" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-20" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="Did you forget your password?" vertex="1">
+          <mxGeometry height="80" width="80" x="490" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-22" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;entryX=0.822;entryY=0.03;entryDx=0;entryDy=0;entryPerimeter=0;" target="lgEbh7ij8cuQr2ZWUKfV-7" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points" />
+            <mxPoint x="170" y="400" as="sourcePoint" />
+            <mxPoint x="200" y="410" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-23" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="no" vertex="1">
+          <mxGeometry height="30" width="60" x="360" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-25" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div&gt;no&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="590" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-30" edge="1" parent="1" source="lgEbh7ij8cuQr2ZWUKfV-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="lgEbh7ij8cuQr2ZWUKfV-28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-33" edge="1" parent="1" source="lgEbh7ij8cuQr2ZWUKfV-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="lgEbh7ij8cuQr2ZWUKfV-32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-27" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="Is username taken?" vertex="1">
+          <mxGeometry height="80" width="80" x="700" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-37" edge="1" parent="1" source="lgEbh7ij8cuQr2ZWUKfV-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="lgEbh7ij8cuQr2ZWUKfV-35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-28" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Account finalization (set profile picture, bio, etc)" vertex="1">
+          <mxGeometry height="60" width="120" x="500" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-31" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="no" vertex="1">
+          <mxGeometry height="30" width="60" x="630" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-34" edge="1" parent="1" source="lgEbh7ij8cuQr2ZWUKfV-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="lgEbh7ij8cuQr2ZWUKfV-27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-32" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Choose new username" vertex="1">
+          <mxGeometry height="60" width="120" x="680" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="lgEbh7ij8cuQr2ZWUKfV-35" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Enter website" vertex="1">
+          <mxGeometry height="60" width="120" x="390" y="690" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

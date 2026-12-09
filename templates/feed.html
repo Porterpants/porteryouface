@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-md-center mb-4">
+  <h1 id="welcome">Welcome, {{ user.name|safe }}!</h1>
+</div>
+
+<div class="rh-home">
+  <section class="rh-home__hero">
+    <div>
+      <h2>{{ household.name if household else 'Your Household' }}</h2>
+      {% if household and invite %}
+      <p class="text-muted mb-3">Invite code: <strong>{{ invite.code }}</strong></p>
+      {% endif %}
+      {% if in_household %}
+      <form method="post" action="/household/leave" class="rh-home__hero-actions">
+        <button type="submit" class="btn btn-outline-danger rh-home__leave-btn">Leave Household</button>
+      </form>
+      {% endif %}
+    </div>
+    <div class="rh-home__members" aria-label="Household members">
+      {% if members %}
+        {% for member in members[:6] %}
+        <span class="rh-home__member">{{ member.username }}</span>
+        {% endfor %}
+      {% else %}
+        <span class="rh-home__member">{{ user.username }}</span>
+      {% endif %}
+    </div>
+  </section>
+
+  {% if not in_household %}
+  <section class="rh-home__notice" role="alert">
+    <p class="rh-home__notice-text">You are not in a household yet.</p>
+    <div class="rh-home__notice-actions">
+      <a href="/household/join" class="btn btn-primary rh-home__cta-btn">Join Household</a>
+      <a href="/household/create" class="btn btn-outline-primary rh-home__cta-btn">Create Household</a>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="rh-home__layout">
+    <div class="rh-home__main">
+      <article class="rh-widget rh-widget--large rh-widget--clickable" role="link" tabindex="0"
+               onclick="window.location.href='/ui/chores'"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='/ui/chores';}">
+        <div class="rh-widget__head rh-widget__head--chores">
+          <h3>Active Chores</h3>
+          <span class="rh-pill">{{ chores|length }} total</span>
+        </div>
+        {% if chores %}
+          {% for chore in chores[:4] %}
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+              <div><strong>{{ chore.title }}</strong></div>
+              {% if chore.description %}<div class="text-muted small">{{ chore.description }}</div>{% endif %}
+            </div>
+            <span class="badge badge-{{ 'success' if chore.status == 'completed' else 'primary' }}">{{ chore.status }}</span>
+          </div>
+          {% endfor %}
+        {% else %}
+        <div class="rh-empty">
+          <p>No chores left. The mop union has declared a holiday.</p>
+          <p>Your to-do list is so empty it might start charging rent.</p>
+        </div>
+        {% endif %}
+      </article>
+
+      <article class="rh-widget rh-widget--clickable" role="link" tabindex="0"
+               onclick="window.location.href='/general-anonymous-vote-chatrooms'"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='/general-anonymous-vote-chatrooms';}">
+        <div class="rh-widget__head">
+          <h3>General Chat</h3>
+        </div>
+        {% if messages %}
+          {% for message in messages[-4:] %}
+          <div class="mb-2">
+            <strong>{{ username_by_id.get(message.user_id, 'Unknown') }}</strong>
+            <span class="text-muted small">{{ message.created_at|convert_time }}</span>
+            <div>{{ message.body }}</div>
+          </div>
+          {% endfor %}
+        {% else %}
+        <div class="rh-empty">
+          <p>No messages yet.</p>
+          <p>Join a household to start chatting.</p>
+        </div>
+        {% endif %}
+      </article>
+
+      <article class="rh-widget rh-widget--clickable" role="link" tabindex="0"
+               onclick="window.location.href='/ui/expenses'"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='/ui/expenses';}">
+        <div class="rh-widget__head">
+          <h3>Household Expenses</h3>
+        </div>
+        {% if expenses %}
+          {% for expense in expenses[:4] %}
+          <div class="d-flex justify-content-between mb-2">
+            <div>
+              <div><strong>{{ expense.title }}</strong></div>
+              {% if expense.description %}<div class="text-muted small">{{ expense.description }}</div>{% endif %}
+            </div>
+            <div>${{ expense.cost }}</div>
+          </div>
+          {% endfor %}
+        {% else %}
+        <div class="rh-empty">
+          <p>No expense items posted yet.</p>
+        </div>
+        {% endif %}
+      </article>
+
+      <article class="rh-widget rh-widget--clickable" role="link" tabindex="0"
+               onclick="window.location.href='/ui/events'"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='/ui/events';}">
+        <div class="rh-widget__head">
+          <h3>Upcoming Events</h3>
+        </div>
+        {% if events %}
+          {% for event in events[:4] %}
+          <div class="mb-2">
+            <div><strong>{{ event.title }}</strong></div>
+            <div class="text-muted small">{{ event.start_time.strftime('%b %d, %Y %I:%M %p') }}</div>
+          </div>
+          {% endfor %}
+        {% else %}
+        <div class="rh-empty">
+          <p>No upcoming events yet.</p>
+        </div>
+        {% endif %}
+      </article>
+    </div>
+
+    <aside class="rh-home__side">
+      <article class="rh-widget rh-widget--clickable" role="link" tabindex="0"
+               onclick="window.location.href='/leaderboard'"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='/leaderboard';}">
+        <div class="rh-widget__head">
+          <h3>Chore Leaderboard</h3>
+        </div>
+        {% if leaderboard %}
+          {% for row in leaderboard[:5] %}
+          <div class="d-flex justify-content-between mb-2">
+            <span>{{ row.username }}</span>
+            <strong>{{ row.completed_count }}</strong>
+          </div>
+          {% endfor %}
+        {% else %}
+        <div class="rh-empty">
+          <p>Complete chores to start the leaderboard.</p>
+        </div>
+        {% endif %}
+      </article>
+
+      <article class="rh-widget">
+        <div class="rh-widget__head">
+          <h3>Household Members</h3>
+        </div>
+        {% if members %}
+          {% for member in members %}
+          <div class="mb-2">
+            <strong>{{ member.name }}</strong>
+            <div class="text-muted small">@{{ member.username }}</div>
+          </div>
+          {% endfor %}
+        {% else %}
+        <div class="rh-empty">
+          <p>Add roommates to see your shared household here.</p>
+        </div>
+        {% endif %}
+      </article>
+    </aside>
+  </section>
+</div>
+{% endblock %}

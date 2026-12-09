@@ -1,0 +1,14 @@
+.env
+.env.docker
+.git
+.gitignore
+.pytest_cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+instance/
+.venv/
+venv/
+node_modules/

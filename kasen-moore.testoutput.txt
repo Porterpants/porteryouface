@@ -1,0 +1,18 @@
+Beginning Tests - Kasen Moore
+
+[PASSED] - Root Redirects To Login Screen
+[PASSED] - Login Page Title Is Roommate Hub
+[PASSED] - Create Form Is Visible By Default
+[PASSED] - Login Form Starts Hidden
+[PASSED] - Login Switch Button Exists
+[PASSED] - Create Button Is Blue
+[PASSED] - Password Toggle Reveals Password
+[PASSED] - Password Mismatch Shows Error
+[PASSED] - Can Switch To Login And Back
+[PASSED] - Create Account Succeeds
+[PASSED] - Logout Returns To Login Screen
+[PASSED] - Login Fails With Invalid Password
+[PASSED] - Login Succeeds With Valid Credentials
+
+Ending Tests:
+13 Tests Ran: 13 Tests Passed

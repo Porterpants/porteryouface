@@ -1,0 +1,9 @@
+Flask
+Flask-Migrate
+Flask-SQLAlchemy
+Flask-Session
+argon2-cffi
+psycopg[binary]
+pytest
+timeago
+selenium

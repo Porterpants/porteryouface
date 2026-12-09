@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-5 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2>Household Chat</h2>
+        <p class="text-muted">Post updates to {{ household.name }}.</p>
+        <div class="alert alert-info py-2 px-3 mb-3 d-none" id="reply-banner" role="status">
+          <div class="small text-uppercase font-weight-bold mb-1">Replying to <span id="reply-banner-user"></span></div>
+          <div class="small text-muted" id="reply-banner-body"></div>
+          <button class="btn btn-link btn-sm p-0 mt-2" type="button" id="cancel-reply">Cancel reply</button>
+        </div>
+        <form method="post" action="/general-anonymous-vote-chatrooms">
+          <input type="hidden" id="reply_to_message_id" name="reply_to_message_id">
+          <div class="form-group">
+            <label for="body">Message</label>
+            <textarea class="form-control" id="body" name="body" rows="4" maxlength="2000" required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Send message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="mb-3">Recent messages</h3>
+        {% if messages %}
+          {% for message in messages|reverse %}
+          <div class="mb-3 pb-3 border-bottom" id="message-{{ message.id }}">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <strong>{{ message.username }}</strong>
+                <span class="text-muted small">{{ message.created_at|convert_time }}</span>
+              </div>
+              <button
+                class="btn btn-link btn-sm p-0 js-reply-button"
+                type="button"
+                data-message-id="{{ message.id }}"
+                data-message-user="{{ message.username }}"
+                data-message-body="{{ message.body }}"
+              >
+                Reply
+              </button>
+            </div>
+            {% if message.reply_to %}
+            <div class="border rounded bg-light px-2 py-1 my-2 small">
+              <div class="font-weight-bold">{{ message.reply_to.username }}</div>
+              <div class="text-muted">{{ message.reply_to.body }}</div>
+            </div>
+            {% endif %}
+            <div>{{ message.body }}</div>
+            <div class="d-flex flex-wrap align-items-center mt-2">
+              {% for emoji in available_reactions %}
+              {% set active_reaction = message.reactions|selectattr('emoji', 'equalto', emoji)|list %}
+              {% set reaction = active_reaction[0] if active_reaction else None %}
+              <form method="post" action="/general-anonymous-vote-chatrooms/reactions/{{ message.id }}" class="mr-2 mb-2">
+                <input type="hidden" name="emoji" value="{{ emoji }}">
+                <button
+                  class="btn btn-sm {{ 'btn-primary' if reaction and reaction.reacted_by_current_user else 'btn-outline-secondary' }}"
+                  type="submit"
+                >
+                  {{ emoji }}{% if reaction %} {{ reaction.count }}{% endif %}
+                </button>
+              </form>
+              {% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+        <p class="text-muted mb-0">No messages yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    const refreshIntervalMs = 3000;
+    const messageInput = document.getElementById('body');
+    const replyInput = document.getElementById('reply_to_message_id');
+    const replyBanner = document.getElementById('reply-banner');
+    const replyBannerUser = document.getElementById('reply-banner-user');
+    const replyBannerBody = document.getElementById('reply-banner-body');
+    const cancelReplyButton = document.getElementById('cancel-reply');
+    const replyButtons = document.querySelectorAll('.js-reply-button');
+
+    function clearReplyTarget() {
+      if (!replyInput || !replyBanner) {
+        return;
+      }
+      replyInput.value = '';
+      replyBanner.classList.add('d-none');
+      replyBannerUser.textContent = '';
+      replyBannerBody.textContent = '';
+    }
+
+    replyButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        if (!replyInput || !replyBanner) {
+          return;
+        }
+
+        replyInput.value = button.dataset.messageId || '';
+        replyBannerUser.textContent = button.dataset.messageUser || 'Unknown';
+        replyBannerBody.textContent = button.dataset.messageBody || '';
+        replyBanner.classList.remove('d-none');
+        if (messageInput) {
+          messageInput.focus();
+        }
+      });
+    });
+
+    if (cancelReplyButton) {
+      cancelReplyButton.addEventListener('click', clearReplyTarget);
+    }
+
+    window.setInterval(function () {
+      // Avoid wiping out a draft or an in-progress reply selection.
+      if (replyInput && replyInput.value) {
+        return;
+      }
+
+      if (messageInput && document.activeElement === messageInput && messageInput.value.trim()) {
+        return;
+      }
+
+      window.location.reload();
+    }, refreshIntervalMs);
+  }());
+</script>
+{% endblock %}

@@ -1,0 +1,13 @@
+__pycache__/
+db.json
+ilibasound2_1.2.8-1+b1_amd64.deb
+.venv
+venv
+*:Zone.Identifier
+
+# Local runtime artifacts
+.env
+.env.docker
+instance/
+flask_session/
+.pytest_cache/

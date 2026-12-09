@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block nav %}{% endblock %}
+{% block hero %}{% endblock %}
+
+{% block page_content %}
+<div class="rh-login">
+  <div class="rh-login__wrap">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-dismissible alert-{{ category }} fade show" role="alert">
+          {{ message }}
+          <button type="button" class="close" data-dismiss="alert">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="rh-login__layout">
+      <section class="rh-login__pitch">
+        <img
+          class="rh-login__logo rh-login__logo--hero"
+          src="{{ url_for('static', filename='img/roommatehub-logo.png') }}"
+          alt="Roommate Hub"
+        >
+        <div class="rh-login__eyebrow">Built for real roommates</div>
+        <h1>One place for chores, spending, events, and house communication.</h1>
+        <p>Most apps do one thing well. Roommate Hub connects the whole household workflow so nothing falls through the cracks.</p>
+        <ul class="rh-login__points">
+          <li>Track chores, costs, and plans from one shared space.</li>
+          <li>See responsibility clearly with less arguing and confusion.</li>
+          <li>Built for student and shared housing life, not generic teams.</li>
+        </ul>
+      </section>
+
+      <div class="rh-login__card">
+        <div class="rh-login__header">
+          <h2>Create your Roommate Hub account</h2>
+          <p>Get started in under a minute.</p>
+        </div>
+
+        <form method="post" action="/login" class="rh-pane is-active" data-pane="create" id="createForm">
+          <input type="hidden" name="type" value="Create">
+
+          <div class="rh-field">
+            <label for="full_name">Full name</label>
+            <input id="full_name" name="full_name" type="text" autocomplete="name"
+                   placeholder="e.g. Alex Johnson" required>
+          </div>
+
+          <div class="rh-field">
+            <label for="email">Email (optional)</label>
+            <input id="email" name="email" type="email" autocomplete="email"
+                   placeholder="e.g. alex@email.com">
+          </div>
+
+          <div class="rh-field">
+            <label for="create_username">Username</label>
+            <input id="create_username" name="username" type="text" autocomplete="username"
+                   placeholder="Pick a username" required>
+            <div class="rh-hint">3-20 chars. Letters, numbers, underscore.</div>
+          </div>
+
+          <div class="rh-field">
+            <label for="create_password">Password</label>
+            <div class="rh-field__row">
+              <input id="create_password" name="password" type="password" autocomplete="new-password"
+                     placeholder="Create a password" required>
+              <button class="rh-eye" type="button" aria-label="Show password" data-toggle="create_password">Show</button>
+            </div>
+          </div>
+
+          <div class="rh-field">
+            <label for="confirm_password">Confirm password</label>
+            <div class="rh-field__row">
+              <input id="confirm_password" type="password" autocomplete="new-password"
+                     placeholder="Re-enter password" required>
+              <button class="rh-eye" type="button" aria-label="Show password" data-toggle="confirm_password">Show</button>
+            </div>
+            <div class="rh-error" id="pwError" style="display:none;">Passwords do not match.</div>
+          </div>
+
+          <button class="rh-btn rh-btn--primary" type="submit">Create account</button>
+        </form>
+
+        <div class="rh-login__switch" id="showLoginRow">
+          <button class="rh-btn rh-btn--ghost" type="button" id="showLoginBtn">Already have an account? Login</button>
+        </div>
+
+        <form method="post" action="/login" class="rh-pane" data-pane="login" id="loginForm">
+          <input type="hidden" name="type" value="Login">
+
+          <div class="rh-field">
+            <label for="login_username">Username</label>
+            <input id="login_username" name="username" type="text" autocomplete="username"
+                   placeholder="Enter your username" required>
+          </div>
+
+          <div class="rh-field">
+            <label for="login_password">Password</label>
+            <div class="rh-field__row">
+              <input id="login_password" name="password" type="password" autocomplete="current-password"
+                     placeholder="Enter your password" required>
+              <button class="rh-eye" type="button" aria-label="Show password" data-toggle="login_password">Show</button>
+            </div>
+          </div>
+
+          <button class="rh-btn rh-btn--primary" type="submit">Login</button>
+          <button class="rh-btn rh-btn--ghost" type="button" id="backToCreateBtn" style="margin-top:10px;">Back to create account</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="rh-login__footer">CS 2450 | Roommate Hub</div>
+  </div>
+</div>
+
+<script>
+  const createPane = document.querySelector('[data-pane="create"]');
+  const loginPane = document.querySelector('[data-pane="login"]');
+  const showLoginRow = document.getElementById('showLoginRow');
+  const showLoginBtn = document.getElementById('showLoginBtn');
+  const backToCreateBtn = document.getElementById('backToCreateBtn');
+
+  function showPane(pane) {
+    const isCreate = pane === 'create';
+    createPane.classList.toggle('is-active', isCreate);
+    loginPane.classList.toggle('is-active', !isCreate);
+    showLoginRow.style.display = isCreate ? 'block' : 'none';
+  }
+
+  showLoginBtn.addEventListener('click', () => showPane('login'));
+  backToCreateBtn.addEventListener('click', () => showPane('create'));
+
+  document.querySelectorAll('.rh-eye').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-toggle');
+      const input = document.getElementById(id);
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.textContent = show ? 'Hide' : 'Show';
+    });
+  });
+
+  const createForm = document.getElementById('createForm');
+  const pw = document.getElementById('create_password');
+  const pw2 = document.getElementById('confirm_password');
+  const pwError = document.getElementById('pwError');
+
+  function checkMatch() {
+    const ok = pw.value === pw2.value;
+    pwError.style.display = ok ? 'none' : 'block';
+    return ok;
+  }
+
+  pw.addEventListener('input', checkMatch);
+  pw2.addEventListener('input', checkMatch);
+
+  createForm.addEventListener('submit', (e) => {
+    if (!checkMatch()) e.preventDefault();
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="rh-expenses-page">
+  <div class="mb-4">
+    <h2>Expenses</h2>
+    <p class="text-muted mb-0">Manage household inventory, plan bigger purchases, and track each roommate's grocery budget for {{ household.name }}.</p>
+  </div>
+
+  <div class="row rh-expenses-section">
+    <div class="col-lg-4 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h3 class="h5 mb-3">Add Inventory Item</h3>
+          <form method="post" action="/ui/expenses">
+            <input type="hidden" name="action" value="create_inventory_item">
+            <div class="form-group">
+              <label for="inventory_name">Item name</label>
+              <input class="form-control" id="inventory_name" name="name" type="text" placeholder="Toilet paper" required>
+            </div>
+            <div class="form-group">
+              <label for="inventory_level">Current level</label>
+              <select class="form-control" id="inventory_level" name="inventory_level" required>
+                {% for option_value, option_label in inventory_level_options %}
+                <option value="{{ option_value }}">{{ option_label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <button class="btn btn-primary" type="submit">Add item</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h3 class="mb-3">Shared Household Inventory</h3>
+          {% if inventory_items %}
+            {% for item in inventory_items %}
+            <div class="rh-expense-list-item rh-expense-list-item--inventory">
+              <div class="rh-inventory-item">
+                <div class="rh-inventory-item__summary">
+                  <div class="rh-inventory-item__heading">
+                    <strong>{{ item.name }}</strong>
+                    <span class="rh-inventory-badge {% if item.inventory_level == 'out' %}rh-inventory-badge--high{% elif item.inventory_level == 'low' %}rh-inventory-badge--medium{% else %}rh-inventory-badge--low{% endif %}">
+                      {% if item.inventory_level == 'out' %}HIGH{% elif item.inventory_level == 'low' %}MEDIUM{% else %}LOW{% endif %}
+                    </span>
+                  </div>
+                  <div class="text-muted small">Last updated {{ item.updated_at|convert_time }}</div>
+                </div>
+
+                <div class="rh-inventory-item__controls">
+                  <form class="rh-inline-form rh-inline-form--compact" method="post" action="/ui/expenses">
+                    <input type="hidden" name="action" value="update_inventory_item">
+                    <input type="hidden" name="item_id" value="{{ item.id }}">
+                    <div class="form-group rh-inline-form__field rh-inline-form__field--name">
+                      <label class="sr-only" for="inventory_name_{{ item.id }}">Item name</label>
+                      <input class="form-control form-control-sm" id="inventory_name_{{ item.id }}" name="name" type="text" value="{{ item.name }}" required>
+                    </div>
+                    <div class="form-group rh-inline-form__field rh-inline-form__field--status">
+                      <label class="sr-only" for="inventory_level_{{ item.id }}">Current level</label>
+                      <select class="form-control form-control-sm" id="inventory_level_{{ item.id }}" name="inventory_level" required>
+                        {% for option_value, option_label in inventory_level_options %}
+                        <option value="{{ option_value }}" {{ 'selected' if option_value == item.inventory_level else '' }}>{{ option_label }}</option>
+                        {% endfor %}
+                      </select>
+                    </div>
+                    <button class="btn btn-outline-primary btn-sm" type="submit">Save</button>
+                  </form>
+
+                  <form class="rh-inline-delete" method="post" action="/ui/expenses/inventory/{{ item.id }}/delete">
+                    <button class="btn btn-outline-danger btn-sm" type="submit">Delete</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          {% else %}
+          <p class="text-muted mb-0">No inventory items yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row rh-expenses-section">
+    <div class="col-lg-4 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h3 class="h5 mb-3">Add Major Purchase</h3>
+          <form method="post" action="/ui/expenses">
+            <input type="hidden" name="action" value="create_purchase">
+            <div class="form-group">
+              <label for="purchase_title">Item</label>
+              <input class="form-control" id="purchase_title" name="title" type="text" placeholder="Living room couch" required>
+            </div>
+            <div class="form-group">
+              <label for="purchase_description">Notes</label>
+              <textarea class="form-control" id="purchase_description" name="description" rows="3" placeholder="Sectional, neutral color"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="purchase_cost">Estimated cost</label>
+              <input class="form-control" id="purchase_cost" name="cost" type="number" step="0.01" min="0" required>
+            </div>
+            <button class="btn btn-primary" type="submit">Create purchase</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h3 class="mb-3">Larger Household Purchases</h3>
+          {% if major_purchases %}
+            {% for purchase in major_purchases %}
+            <div class="rh-expense-list-item">
+              <form class="rh-purchase-edit-form" method="post" action="/ui/expenses">
+                <input type="hidden" name="action" value="update_purchase">
+                <input type="hidden" name="expense_id" value="{{ purchase.id }}">
+                <div class="d-flex flex-wrap justify-content-between align-items-start mb-3">
+                  <div class="mb-2 mb-md-0">
+                    <strong>{{ purchase.title }}</strong>
+                    <div class="text-muted small">Added {{ purchase.created_at|convert_time }}</div>
+                  </div>
+                  <strong>${{ purchase.cost }}</strong>
+                </div>
+
+                <div class="form-group rh-purchase-notes">
+                  <label for="purchase_description_{{ purchase.id }}">Notes</label>
+                  <textarea
+                    class="form-control rh-purchase-notes__input"
+                    id="purchase_description_{{ purchase.id }}"
+                    name="description"
+                    rows="3"
+                    placeholder="Sectional, neutral color">{{ purchase.description or '' }}</textarea>
+                </div>
+
+                <div class="rh-inline-form rh-inline-form--purchase">
+                  <div class="form-group rh-inline-form__field rh-inline-form__field--name">
+                    <label class="sr-only" for="purchase_title_{{ purchase.id }}">Item</label>
+                    <input class="form-control" id="purchase_title_{{ purchase.id }}" name="title" type="text" value="{{ purchase.title }}" required>
+                  </div>
+                  <div class="form-group rh-inline-form__field rh-inline-form__field--cost">
+                    <label class="sr-only" for="purchase_cost_{{ purchase.id }}">Estimated cost</label>
+                    <input class="form-control" id="purchase_cost_{{ purchase.id }}" name="cost" type="number" step="0.01" min="0" value="{{ purchase.cost }}" required>
+                  </div>
+                  <button class="btn btn-outline-primary" type="submit">Save</button>
+                </div>
+              </form>
+
+              <form class="mt-2" method="post" action="/ui/expenses/purchases/{{ purchase.id }}/delete">
+                <button class="btn btn-outline-danger btn-sm" type="submit">Delete</button>
+              </form>
+            </div>
+            {% endfor %}
+          {% else %}
+          <p class="text-muted mb-0">No larger household purchases yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm rh-grocery-section">
+    <div class="card-body">
+      <div class="d-flex flex-wrap justify-content-between align-items-start mb-3">
+        <div class="rh-grocery-copy">
+          <h3 class="mb-1">Grocery Budget Contributions</h3>
+          <p class="text-muted mb-0">Each roommate can set how much they are willing to contribute to the grocery budget.</p>
+        </div>
+        <div class="rh-budget-total">
+          Total pledged: <strong>${{ grocery_budget_total }}</strong>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-4 mb-4 mb-lg-0">
+          <form method="post" action="/ui/expenses">
+            <input type="hidden" name="action" value="set_grocery_contribution">
+            <div class="form-group">
+              <label for="grocery_amount">Your grocery contribution</label>
+              <input class="form-control" id="grocery_amount" name="amount" type="number" min="0" step="0.01" value="{{ current_grocery_contribution_amount }}" required>
+            </div>
+            <button class="btn btn-primary" type="submit">Save contribution</button>
+          </form>
+        </div>
+
+        <div class="col-lg-8">
+          {% if grocery_budget_rows %}
+          <div class="table-responsive">
+            <table class="table mb-0 rh-grocery-table">
+              <thead>
+                <tr>
+                  <th scope="col">Roommate</th>
+                  <th scope="col">Contribution</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in grocery_budget_rows %}
+                <tr>
+                  <td>
+                    {{ row.name or row.username }}
+                    {% if row.user_id == current_user_id %}
+                    <span class="text-muted small">(you)</span>
+                    {% endif %}
+                  </td>
+                  <td>
+                    {% if row.amount is not none %}
+                    ${{ row.amount }}
+                    {% else %}
+                    <span class="text-muted">Not set</span>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <p class="text-muted mb-0 rh-grocery-empty">No roommate contributions yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

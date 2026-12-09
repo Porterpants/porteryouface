@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h2>Chore Leaderboard</h2>
+        <p class="text-muted">See who has completed the most chores in {{ household.name }}.</p>
+        <form class="form-row align-items-end" method="get" action="/leaderboard">
+          <div class="form-group col-md-5">
+            <label for="start">Start date</label>
+            <input class="form-control" id="start" name="start" type="date" value="{{ start }}">
+          </div>
+          <div class="form-group col-md-5">
+            <label for="end">End date</label>
+            <input class="form-control" id="end" name="end" type="date" value="{{ end }}">
+          </div>
+          <div class="form-group col-md-2">
+            <button class="btn btn-primary btn-block" type="submit">Filter</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        {% if leaderboard %}
+          {% for row in leaderboard %}
+          <div class="d-flex justify-content-between mb-3 pb-3 border-bottom">
+            <div>
+              <strong>{{ row.name or row.username }}</strong>
+              <div class="text-muted small">@{{ row.username }}</div>
+            </div>
+            <strong>{{ row.completed_count }} chores</strong>
+          </div>
+          {% endfor %}
+        {% else %}
+        <p class="text-muted mb-0">No completed chores yet for this range.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

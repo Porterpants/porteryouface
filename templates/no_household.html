@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="rh-onboard">
+  <header class="rh-onboard__hero">
+    <p class="rh-onboard__eyebrow">Roommate Hub Preview</p>
+    <h1>See what life looks like inside a household.</h1>
+    <p class="rh-onboard__lead">
+      Once you join a household, your homepage becomes a shared command center for chores,
+      expenses, conversations, and decisions. Scroll to preview each area.
+    </p>
+    <div class="rh-onboard__hero-actions">
+      <a href="/household/join" class="btn btn-primary">Join Household</a>
+      <a href="/household/create" class="btn btn-outline-primary">Create Household</a>
+    </div>
+  </header>
+
+  <section class="rh-onboard__row">
+    <div class="rh-onboard__text">
+      <h2>Chatrooms</h2>
+      <p class="rh-onboard__subhead">Multiple spaces to keep household talk organized.</p>
+      <ul class="rh-onboard__list">
+        <li>General chat for day-to-day updates.</li>
+        <li>Anonymous chat for sensitive feedback.</li>
+        <li>Private roommate chats.</li>
+        <li>Voting threads to make quick decisions.</li>
+      </ul>
+    </div>
+    <div class="rh-onboard__card rh-widget rh-widget--large">
+      <div class="rh-widget__head">
+        <h3>General Chat</h3>
+        <span class="rh-pill">4 online</span>
+      </div>
+      <div class="rh-chat">
+        <div class="rh-chat__msg">
+          <div class="rh-chat__avatar">A</div>
+          <div>
+            <div class="rh-chat__meta">Avery <span>9:18 AM</span></div>
+            <div class="rh-chat__bubble">Anyone want to swap dishwasher duty this week?</div>
+          </div>
+        </div>
+        <div class="rh-chat__msg">
+          <div class="rh-chat__avatar rh-chat__avatar--alt">M</div>
+          <div>
+            <div class="rh-chat__meta">Mina <span>9:20 AM</span></div>
+            <div class="rh-chat__bubble">I can take it if someone covers trash pickup.</div>
+          </div>
+        </div>
+        <div class="rh-chat__msg">
+          <div class="rh-chat__avatar rh-chat__avatar--accent">J</div>
+          <div>
+            <div class="rh-chat__meta">Jules <span>9:23 AM</span></div>
+            <div class="rh-chat__bubble">Done. I will handle trash. Thanks!</div>
+          </div>
+        </div>
+        <div class="rh-chat__msg rh-chat__msg--mine">
+          <div class="rh-chat__avatar rh-chat__avatar--mine">You</div>
+          <div>
+            <div class="rh-chat__meta">You <span>9:25 AM</span></div>
+            <div class="rh-chat__bubble">Awesome. I will update the chores list.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rh-onboard__row rh-onboard__row--reverse">
+    <div class="rh-onboard__text">
+      <h2>Shared Expenses</h2>
+      <p class="rh-onboard__subhead">Track household purchases and split them fairly.</p>
+      <ul class="rh-onboard__list">
+        <li>Post shared bills and receipts.</li>
+        <li>Auto-calc each roommate's share.</li>
+        <li>See who has paid and who owes.</li>
+      </ul>
+    </div>
+    <div class="rh-onboard__card rh-widget">
+      <div class="rh-widget__head">
+        <h3>Household Expenses</h3>
+        <span class="rh-pill">Due soon</span>
+      </div>
+      <div class="rh-expense">
+        <div class="rh-expense__row">
+          <div>
+            <p class="rh-expense__title">Groceries Run</p>
+            <p class="rh-expense__meta">Total $96.40 - Split 4 ways</p>
+          </div>
+          <div class="rh-expense__amount">$24.10</div>
+        </div>
+        <div class="rh-expense__row">
+          <div>
+            <p class="rh-expense__title">Internet Bill</p>
+            <p class="rh-expense__meta">Auto-pay - Due Apr 1</p>
+          </div>
+          <div class="rh-expense__amount">$18.75</div>
+        </div>
+        <div class="rh-expense__row">
+          <div>
+            <p class="rh-expense__title">Cleaning Supplies</p>
+            <p class="rh-expense__meta">Submitted by Mina</p>
+          </div>
+          <div class="rh-expense__amount">$12.90</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rh-onboard__row">
+    <div class="rh-onboard__text">
+      <h2>Chores</h2>
+      <p class="rh-onboard__subhead">See what is assigned and keep the home running.</p>
+      <ul class="rh-onboard__list">
+        <li>Assign tasks by room or roommate.</li>
+        <li>Set due dates and reminders.</li>
+        <li>Celebrate streaks and consistency.</li>
+      </ul>
+    </div>
+    <div class="rh-onboard__card rh-widget">
+      <div class="rh-widget__head">
+        <h3>Active Chores</h3>
+        <span class="rh-pill">This week</span>
+      </div>
+      <div class="rh-chores">
+        <div class="rh-chores__item">
+          <span class="rh-chores__task">Kitchen cleanup</span>
+          <span class="rh-chores__assignee">Avery</span>
+          <span class="rh-chores__due">Due Thu</span>
+        </div>
+        <div class="rh-chores__item">
+          <span class="rh-chores__task">Bathroom reset</span>
+          <span class="rh-chores__assignee">You</span>
+          <span class="rh-chores__due">Due Fri</span>
+        </div>
+        <div class="rh-chores__item">
+          <span class="rh-chores__task">Trash + recycling</span>
+          <span class="rh-chores__assignee">Jules</span>
+          <span class="rh-chores__due">Due Sat</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rh-onboard__row rh-onboard__row--reverse">
+    <div class="rh-onboard__text">
+      <h2>Votes + Decisions</h2>
+      <p class="rh-onboard__subhead">Make group decisions without endless threads.</p>
+      <ul class="rh-onboard__list">
+        <li>Start a vote with quick options.</li>
+        <li>See results in real time.</li>
+        <li>Keep decision history for later.</li>
+      </ul>
+    </div>
+    <div class="rh-onboard__card rh-widget">
+      <div class="rh-widget__head">
+        <h3>Household Votes</h3>
+        <span class="rh-pill">Live</span>
+      </div>
+      <div class="rh-vote">
+        <p class="rh-vote__question">Which movie night theme should we pick?</p>
+        <div class="rh-vote__option">
+          <span>Studio Ghibli</span>
+          <span class="rh-vote__bar"><span style="width:62%"></span></span>
+          <span class="rh-vote__pct">62%</span>
+        </div>
+        <div class="rh-vote__option">
+          <span>Comedy Classics</span>
+          <span class="rh-vote__bar"><span style="width:28%"></span></span>
+          <span class="rh-vote__pct">28%</span>
+        </div>
+        <div class="rh-vote__option">
+          <span>Surprise Me</span>
+          <span class="rh-vote__bar"><span style="width:10%"></span></span>
+          <span class="rh-vote__pct">10%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

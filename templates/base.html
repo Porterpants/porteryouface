@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>{{ title }}</title>
+      <script>
+        (function () {
+          const serverThemePreference = {{ theme_preference|tojson }};
+          const storedThemePreference = localStorage.getItem('themePreference') || localStorage.getItem('theme');
+          let currentThemePreference = serverThemePreference || storedThemePreference || 'system';
+
+          function normalizeThemePreference(themePreference) {
+            if (themePreference === 'light' || themePreference === 'dark' || themePreference === 'system') {
+              return themePreference;
+            }
+            return 'system';
+          }
+
+          function resolveTheme(themePreference) {
+            if (themePreference === 'light' || themePreference === 'dark') {
+              return themePreference;
+            }
+
+            const currentHour = new Date().getHours();
+            return currentHour >= 18 || currentHour < 6 ? 'dark' : 'light';
+          }
+
+          function applyThemePreference(themePreference) {
+            currentThemePreference = normalizeThemePreference(themePreference);
+            const resolvedTheme = resolveTheme(currentThemePreference);
+            document.documentElement.setAttribute('data-theme', resolvedTheme);
+            document.documentElement.setAttribute('data-theme-preference', currentThemePreference);
+            localStorage.setItem('themePreference', currentThemePreference);
+            return resolvedTheme;
+          }
+
+          window.RoommateHubTheme = {
+            applyThemePreference: applyThemePreference,
+            getThemePreference: function () {
+              return currentThemePreference;
+            },
+            resolveTheme: resolveTheme,
+          };
+
+          applyThemePreference(currentThemePreference);
+        }());
+      </script>
+      <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}" type="text/css">
+      <link rel="stylesheet" href="{{ url_for('static', filename='youface.css') }}" type="text/css">
+      {% block extra_head %}{% endblock %}
+      <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+      <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    </head>
+
+    <body>
+      {% block nav %}
+      <nav class="navbar navbar-expand-lg navbar-dark bg-primary rh-navbar">
+        <div class="container">
+          <a class="navbar-brand" href="/">{{ title }}</a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarColor01" aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarColor01">
+            <ul class="navbar-nav mr-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="/ui/chores">Chores</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/ui/expenses">Expenses</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/ui/events">Events</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/general-anonymous-vote-chatrooms">Chatrooms</a>
+              </li>
+            </ul>
+            <ul class="navbar-nav ml-auto align-items-center">
+              <li class="nav-item mr-lg-3 mb-2 mb-lg-0">
+                <button
+                  class="rh-theme-toggle"
+                  id="themeToggle"
+                  type="button"
+                  aria-label="Switch to dark mode"
+                  aria-pressed="false">
+                  <span class="rh-theme-toggle__icon" aria-hidden="true">☀</span>
+                  <span class="rh-theme-toggle__label">Light mode</span>
+                </button>
+              </li>
+              {% if user %}
+              <li class="nav-item">
+                <a class="nav-link" href="/notifications" aria-label="Notifications">
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M12 22a2 2 0 0 0 1.995-1.85L14 20h-4a2 2 0 0 0 2 2Zm6-6v-5a6 6 0 1 0-12 0v5l-2 2v1h16v-1l-2-2Z"/>
+                  </svg>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/settings" aria-label="Settings">
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M12 8.5A3.5 3.5 0 1 0 12 15.5A3.5 3.5 0 1 0 12 8.5Zm9 3.5-2.02-.34a7.73 7.73 0 0 0-.82-1.98l1.2-1.67-1.42-1.42-1.67 1.2c-.63-.35-1.3-.63-1.98-.82L12 3l-2.29 2.97c-.68.19-1.35.47-1.98.82l-1.67-1.2L4.64 7l1.2 1.67c-.35.63-.63 1.3-.82 1.98L3 12l2.02.34c.19.68.47 1.35.82 1.98L4.64 16l1.42 1.42 1.67-1.2c.63.35 1.3.63 1.98.82L12 21l2.29-2.97c.68-.19 1.35-.47 1.98-.82l1.67 1.2 1.42-1.42-1.2-1.67c.35-.63.63-1.3.82-1.98L21 12Z"/>
+                  </svg>
+                </a>
+              </li>
+              <li class="nav-item">
+                <form method="post" action="/logout" class="form-inline">
+                  <button type="submit" class="btn btn-secondary" name="logout">Logout</button>
+                </form>
+              </li>
+              {% endif %}
+            </ul>
+          </div>
+        </div>
+      </nav>
+      {% endblock %}
+
+      {% block hero %}{% endblock %}
+
+      {% block page_content %}
+      <div class="container py-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-dismissible alert-{{ category }} fade show" role="alert">
+                {{ message }}
+                <button type="button" class="close" data-dismiss="alert">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}
+        {% endblock %}
+      </div>
+      {% endblock %}
+
+      <script>
+        (function () {
+          const toggle = document.getElementById('themeToggle');
+          const themeController = window.RoommateHubTheme;
+          const isLoggedIn = {{ 'true' if user else 'false' }};
+          const settingsThemeUrl = {{ url_for('login.settings_theme')|tojson }};
+
+          function syncToggle(theme) {
+            const isDark = theme === 'dark';
+
+            if (toggle) {
+              toggle.setAttribute('aria-pressed', String(isDark));
+              toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+              toggle.querySelector('.rh-theme-toggle__icon').textContent = isDark ? '☾' : '☀';
+              toggle.querySelector('.rh-theme-toggle__label').textContent = isDark ? 'Dark mode' : 'Light mode';
+            }
+          }
+
+          if (toggle) {
+            syncToggle(document.documentElement.getAttribute('data-theme') || 'light');
+            toggle.addEventListener('click', function () {
+              const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+              const nextThemePreference = currentTheme === 'dark' ? 'light' : 'dark';
+
+              function applyNextTheme() {
+                const resolvedTheme = themeController.applyThemePreference(nextThemePreference);
+                syncToggle(resolvedTheme);
+              }
+
+              if (!isLoggedIn) {
+                applyNextTheme();
+                return;
+              }
+
+              toggle.disabled = true;
+              fetch(settingsThemeUrl, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                  'Accept': 'application/json',
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({theme_preference: nextThemePreference}),
+              })
+                .then(function (response) {
+                  if (!response.ok) {
+                    throw new Error('Unable to save theme preference.');
+                  }
+                  return response.json();
+                })
+                .then(function () {
+                  applyNextTheme();
+                })
+                .catch(function (error) {
+                  console.error(error);
+                })
+                .finally(function () {
+                  toggle.disabled = false;
+                });
+            });
+          }
+        }());
+      </script>
+      {% block scripts %}{% endblock %}
+    </body>
+</html>

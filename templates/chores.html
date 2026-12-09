@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-5 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2>Chores</h2>
+        <p class="text-muted">Create and complete chores for {{ household.name }}.</p>
+        <form method="post" action="/ui/chores">
+          <div class="form-group">
+            <label for="title">Title</label>
+            <input class="form-control" id="title" name="title" type="text" required>
+          </div>
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="priority">Priority</label>
+            <select class="form-control" id="priority" name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="due_date">Due date</label>
+            <input class="form-control" id="due_date" name="due_date" type="date">
+          </div>
+          <button class="btn btn-primary" type="submit">Create chore</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3">
+          <h3 class="mb-3 mb-md-0">Current chores</h3>
+          <div class="rh-filter-tabs" aria-label="Chore filters">
+            <a class="rh-filter-tabs__item {{ 'active' if chore_scope == 'all' else '' }}" href="/ui/chores?filter={{ chore_filter }}&sort={{ chore_sort }}">All chores</a>
+            <a class="rh-filter-tabs__item {{ 'active' if chore_scope == 'personal' else '' }}" href="/ui/chores?scope=personal&filter={{ chore_filter }}&sort={{ chore_sort }}">My tasks</a>
+            <a class="rh-filter-tabs__item {{ 'active' if chore_scope == 'household' else '' }}" href="/ui/chores?scope=household&filter={{ chore_filter }}&sort={{ chore_sort }}">Household tasks</a>
+          </div>
+        </div>
+        <form class="rh-chore-controls mb-3" method="get" action="/ui/chores">
+          <input type="hidden" name="scope" value="{{ chore_scope }}">
+          <div class="form-group mb-2">
+            <label class="small text-muted mb-1" for="sort">Sort by</label>
+            <select class="form-control form-control-sm" id="sort" name="sort">
+              <option value="created" {{ 'selected' if chore_sort == 'created' else '' }}>Newest</option>
+              <option value="due_date" {{ 'selected' if chore_sort == 'due_date' else '' }}>Due date</option>
+              <option value="priority" {{ 'selected' if chore_sort == 'priority' else '' }}>Priority</option>
+              <option value="assigned_user" {{ 'selected' if chore_sort == 'assigned_user' else '' }}>Assigned user</option>
+            </select>
+          </div>
+          <div class="form-group mb-2">
+            <label class="small text-muted mb-1" for="filter">Filter</label>
+            <select class="form-control form-control-sm" id="filter" name="filter">
+              <option value="all" {{ 'selected' if chore_filter == 'all' else '' }}>All</option>
+              <option value="overdue" {{ 'selected' if chore_filter == 'overdue' else '' }}>Overdue</option>
+              <option value="due_today" {{ 'selected' if chore_filter == 'due_today' else '' }}>Due today</option>
+              <option value="completed" {{ 'selected' if chore_filter == 'completed' else '' }}>Completed</option>
+              <option value="mine" {{ 'selected' if chore_filter == 'mine' else '' }}>Mine only</option>
+            </select>
+          </div>
+          <button class="btn btn-sm btn-outline-primary align-self-end mb-2" type="submit">Apply</button>
+        </form>
+        {% if chores %}
+          {% for chore in chores %}
+          {% set assignee = members_by_id.get(chore.assigned_to_user_id) %}
+          <div class="rh-chore-card mb-3 pb-3 border-bottom">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="rh-chore-card__headline">
+                  <strong>{{ chore.title }}</strong>
+                  <span class="rh-priority {{ chore.priority_class }}">{{ chore.priority_label }}</span>
+                </div>
+                {% if chore.description %}<div class="text-muted small">{{ chore.description }}</div>{% endif %}
+                <div class="rh-chore-card__meta mt-2">
+                  {% if assignee %}
+                  <span class="rh-chore-card__assignee">
+                    <span class="rh-chore-card__avatar">{{ avatar_text_by_user_id.get(assignee.id, '?') }}</span>
+                    <span>{{ assignee.name or assignee.username }}</span>
+                  </span>
+                  {% else %}
+                  <span class="rh-chore-card__household">Household task</span>
+                  {% endif %}
+                  <span class="rh-due-chip rh-due-chip--{{ chore.due_state }}">
+                    Due: {{ chore.due_label }}
+                  </span>
+                </div>
+              </div>
+              <div class="rh-chore-card__top-actions">
+                <span class="badge badge-{{ 'success' if chore.status == 'completed' else 'primary' }}">{{ chore.status }}</span>
+                <div class="dropdown">
+                  <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="chore-actions-{{ chore.id }}" aria-haspopup="true" aria-expanded="false" data-chore-menu-toggle>
+                    Actions
+                  </button>
+                  <div class="dropdown-menu dropdown-menu-right rh-chore-menu" aria-labelledby="chore-actions-{{ chore.id }}" data-chore-menu>
+                    <div class="dropdown-header">Assign to</div>
+                    <form method="post" action="/ui/chores/{{ chore.id }}/assign">
+                      <input type="hidden" name="assigned_to_user_id" value="">
+                      <input type="hidden" name="scope" value="{{ chore_scope }}">
+                      <input type="hidden" name="filter" value="{{ chore_filter }}">
+                      <input type="hidden" name="sort" value="{{ chore_sort }}">
+                      <button class="dropdown-item" type="submit">Household task</button>
+                    </form>
+                    {% for member in members %}
+                    <form method="post" action="/ui/chores/{{ chore.id }}/assign">
+                      <input type="hidden" name="assigned_to_user_id" value="{{ member.id }}">
+                      <input type="hidden" name="scope" value="{{ chore_scope }}">
+                      <input type="hidden" name="filter" value="{{ chore_filter }}">
+                      <input type="hidden" name="sort" value="{{ chore_sort }}">
+                      <button class="dropdown-item d-flex align-items-center rh-chore-menu__assign" type="submit">
+                        <span class="rh-roommate-chip__avatar mr-2">{{ avatar_text_by_user_id.get(member.id, '?') }}</span>
+                        <span>{{ member.name or member.username }}</span>
+                      </button>
+                    </form>
+                    {% endfor %}
+                    <div class="dropdown-divider"></div>
+                    {% if chore.status == 'active' %}
+                    <form method="post" action="/ui/chores/{{ chore.id }}/complete">
+                      <input type="hidden" name="scope" value="{{ chore_scope }}">
+                      <input type="hidden" name="filter" value="{{ chore_filter }}">
+                      <input type="hidden" name="sort" value="{{ chore_sort }}">
+                      <button class="dropdown-item text-success" type="submit">Mark complete</button>
+                    </form>
+                    {% endif %}
+                    <button class="dropdown-item" type="button" aria-expanded="false" aria-controls="edit-chore-{{ chore.id }}" data-chore-edit-toggle="#edit-chore-{{ chore.id }}">Edit chore</button>
+                    <form method="post" action="/ui/chores/{{ chore.id }}/delete" onsubmit="return window.confirm('Delete this chore?');">
+                      <input type="hidden" name="scope" value="{{ chore_scope }}">
+                      <input type="hidden" name="filter" value="{{ chore_filter }}">
+                      <input type="hidden" name="sort" value="{{ chore_sort }}">
+                      <button class="dropdown-item text-danger" type="submit">Delete chore</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="collapse mt-3" id="edit-chore-{{ chore.id }}" data-chore-edit-panel>
+              <form class="rh-chore-card__edit" method="post" action="/ui/chores/{{ chore.id }}/edit">
+                <input type="hidden" name="scope" value="{{ chore_scope }}">
+                <input type="hidden" name="filter" value="{{ chore_filter }}">
+                <input type="hidden" name="sort" value="{{ chore_sort }}">
+                <div class="form-group">
+                  <label for="title-{{ chore.id }}">Title</label>
+                  <input class="form-control" id="title-{{ chore.id }}" name="title" type="text" value="{{ chore.title }}" required>
+                </div>
+                <div class="form-group">
+                  <label for="description-{{ chore.id }}">Description</label>
+                  <textarea class="form-control" id="description-{{ chore.id }}" name="description" rows="3">{{ chore.description or '' }}</textarea>
+                </div>
+                <div class="form-group">
+                  <label for="priority-{{ chore.id }}">Priority</label>
+                  <select class="form-control" id="priority-{{ chore.id }}" name="priority">
+                    <option value="low" {{ 'selected' if chore.priority == 'low' else '' }}>Low</option>
+                    <option value="medium" {{ 'selected' if chore.priority == 'medium' else '' }}>Medium</option>
+                    <option value="high" {{ 'selected' if chore.priority == 'high' else '' }}>High</option>
+                  </select>
+                </div>
+                <div class="form-group mb-2">
+                  <label for="due-date-{{ chore.id }}">Due date</label>
+                  <input class="form-control" id="due-date-{{ chore.id }}" name="due_date" type="date" value="{{ chore.due_date_value }}">
+                </div>
+                <button class="btn btn-sm btn-primary" type="submit">Save changes</button>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+        <p class="text-muted mb-0">
+          {% if chore_scope == 'personal' %}
+          No personal chores yet.
+          {% elif chore_scope == 'household' %}
+          No household chores yet.
+          {% elif chore_filter == 'overdue' %}
+          No overdue chores right now.
+          {% elif chore_filter == 'due_today' %}
+          Nothing is due today.
+          {% elif chore_filter == 'completed' %}
+          No completed chores yet.
+          {% else %}
+          No chores yet.
+          {% endif %}
+        </p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="rh-leaderboard">
+          <div class="rh-leaderboard__header">
+            <div>
+              <h3 class="mb-1">Chore Champions</h3>
+              <p class="text-muted mb-0">Household momentum, bragging rights, and the race to the top.</p>
+            </div>
+          </div>
+        {% if leaderboard_entries %}
+          <div class="rh-leaderboard__podium">
+            {% for entry in leaderboard_podium %}
+            <article class="rh-podium-card rh-podium-card--{{ entry.rank_class }} {{ 'rh-podium-card--winner' if entry.rank == 1 else '' }}">
+              <div class="rh-podium-card__rank">
+                {% if entry.rank == 1 %}
+                <span class="rh-podium-card__crown" aria-hidden="true">♛</span>
+                {% endif %}
+                <span>#{{ entry.rank }}</span>
+              </div>
+              <div class="rh-podium-card__avatar-wrap">
+                <div class="rh-podium-card__avatar">{{ entry.avatar_text }}</div>
+              </div>
+              <div class="rh-podium-card__name">{{ entry.display_name }}</div>
+              <div class="rh-podium-card__points">{{ entry.completed_count }} chores</div>
+              <div class="rh-podium-card__xp">{{ entry.xp_label }}</div>
+            </article>
+            {% endfor %}
+          </div>
+
+          {% if leaderboard_entries|length > 3 %}
+          <div class="rh-leaderboard__list">
+            {% for entry in leaderboard_entries[3:] %}
+            <article class="rh-rank-row">
+              <div class="rh-rank-row__identity">
+                <div class="rh-rank-row__place">#{{ entry.rank }}</div>
+                <div class="rh-rank-row__avatar rh-rank-row__avatar--{{ entry.rank_class }}">{{ entry.avatar_text }}</div>
+                <div>
+                  <div class="rh-rank-row__name">{{ entry.display_name }}</div>
+                  <div class="rh-rank-row__meta">@{{ entry.username }}</div>
+                </div>
+              </div>
+              <div class="rh-rank-row__progress">
+                <div class="rh-rank-row__pill">{{ entry.completed_count }} XP</div>
+                <div class="rh-rank-row__gap">{{ entry.xp_label }}</div>
+                <div class="rh-rank-row__bar">
+                  <span style="width: {{ entry.progress_to_above }}%"></span>
+                </div>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+          {% endif %}
+        {% else %}
+          <p class="text-muted mb-0">Complete chores to populate the leaderboard.</p>
+        {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    function closeMenus(exceptMenu) {
+      document.querySelectorAll('[data-chore-menu]').forEach(function (menu) {
+        if (menu !== exceptMenu) {
+          menu.classList.remove('show');
+        }
+      });
+      document.querySelectorAll('[data-chore-menu-toggle]').forEach(function (button) {
+        const isOpen = exceptMenu && button.parentElement && button.parentElement.querySelector('[data-chore-menu]') === exceptMenu;
+        button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    }
+
+    document.querySelectorAll('[data-chore-menu-toggle]').forEach(function (button) {
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        const menu = button.parentElement.querySelector('[data-chore-menu]');
+        const willOpen = menu && !menu.classList.contains('show');
+        closeMenus(willOpen ? menu : null);
+        if (menu) {
+          menu.classList.toggle('show', willOpen);
+          button.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-chore-edit-toggle]').forEach(function (button) {
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        const targetSelector = button.getAttribute('data-chore-edit-toggle');
+        const panel = targetSelector ? document.querySelector(targetSelector) : null;
+        if (!panel) {
+          return;
+        }
+        const willOpen = !panel.classList.contains('show');
+        panel.classList.toggle('show', willOpen);
+        button.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        closeMenus(null);
+      });
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest('.dropdown')) {
+        closeMenus(null);
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        closeMenus(null);
+      }
+    });
+  }());
+</script>
+{% endblock %}
